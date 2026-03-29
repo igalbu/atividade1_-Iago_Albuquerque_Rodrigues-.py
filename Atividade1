@@ -1,0 +1,52 @@
+def validar_alunos(lista_alunos):
+    validos = []
+    invalidos = []
+
+    for aluno in lista_alunos:
+        erros = []
+        
+        if len(aluno["nome"]) < 3:
+            erros.append("Nome deve conter pelo menos 3 caracteres")
+            
+        email = aluno["email"]
+        if "@" not in email:
+            erros.append("Email não contém '@'")
+        else:
+          
+            partes = email.split("@")
+            dominio = partes[1] if len(partes) > 1 else ""
+            if "." not in dominio:
+                erros.append("Email deve conter um '.' após o '@'")
+                
+        if aluno["idade"] < 16:
+            erros.append(f"Idade insuficiente ({aluno['idade']} anos). Mínimo é 16")
+
+        if not erros:
+            validos.append(aluno)
+        else:
+            aluno_erro = aluno.copy()
+            aluno_erro["motivos"] = erros
+            invalidos.append(aluno_erro)
+            
+    return validos, inválidos
+
+alunos_novos = [
+    {"nome": "Mariana Costa", "email": "mariana.c@ciesa.br", "idade": 22, "curso": "IA"},
+    {"nome": "Ricardo Alves", "email": "ricardo.a@ciesa.br", "idade": 27, "curso": "CCP"},
+    {"nome": "Julia Mendes", "email": "julia.m@ciesa.br", "idade": 20, "curso": "ADS"},
+    {"nome": "Thiago Rocha", "email": "thiago.r@ciesa.br", "idade": 35, "curso": "EGC"},
+    {"nome": "Fernanda Lima", "email": "fernanda.l@ciesa.br", "idade": 24, "curso": "IA"},
+    {"nome": "Gabriel Souza", "email": "gabriel.s@ciesa.br", "idade": 19, "curso": "ADS"},
+    {"nome": "Carla Nobre", "email": "carla.n@ciesa.br", "idade": 30, "curso": "CCP"},
+    {"nome": "Henrique Paz", "email": "henrique.p@ciesa.br", "idade": 28, "curso": "EGC"},
+]
+
+lista_validos, lista_invalidos = validar_alunos(alunos_novos)
+
+print("✅ ALUNOS VÁLIDOS:")
+for a in lista_validos:
+    print(f"- {a['nome']} ({a['curso']})")
+
+print("\n❌ ALUNOS INVÁLIDOS:")
+for i in lista_invalidos:
+    print(f"- {i['nome']}: {', '.join(i['motivos'])}")
